@@ -5,15 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ELITE CUTZ STUDIO</title>
 <style>
-  :root { --bg:#0a0606; --card:#160b0b; --red:#8b0000; --gold:#d4af37; --text:#f4eeee; --muted:#b09a9a; }
+  :root { --bg:#000; --card:#160b0b; --red:#8b0000; --gold:#d4af37; --text:#f4eeee; --muted:#b09a9a; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { font-family:'Segoe UI',Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  .banner { position:fixed; top:0; left:0; width:100%; height:42px; z-index:30; overflow:hidden; display:flex; align-items:center; background:linear-gradient(90deg,#3a0000,#8b0000,#3a0000); color:#fff; font-weight:800; letter-spacing:3px; text-shadow:0 2px 6px rgba(0,0,0,.7); box-shadow:0 4px 18px rgba(0,0,0,.7); }
-  .ticker { display:flex; white-space:nowrap; animation:scroll 25s linear infinite; }
-  .ticker span { padding-right:80px; }
-  @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-  nav { position:fixed; top:42px; width:100%; background:rgba(10,6,6,.92); padding:12px 24px; display:flex; justify-content:space-between; align-items:center; z-index:20; box-shadow:0 6px 20px rgba(0,0,0,.8); }
+  nav { position:fixed; top:0; width:100%; background:rgba(10,6,6,.92); padding:12px 24px; display:flex; justify-content:space-between; align-items:center; z-index:20; box-shadow:0 6px 20px rgba(0,0,0,.8); }
   nav .logo { display:flex; align-items:center; }
   nav .logo img { height:34px; width:auto; display:block; }
   .navright { display:flex; align-items:center; gap:16px; }
@@ -27,8 +23,8 @@
   h1 { font-family:'Segoe UI',Arial,sans-serif; font-size:clamp(2.5rem,8vw,5rem); font-weight:800; letter-spacing:4px; text-transform:uppercase; text-shadow:none; }
   .hero-logo { width:min(900px,90vw); height:auto; display:block; margin-bottom:-12px; filter:none; }
   h2 { color:#ff5a5a; margin-bottom:24px; letter-spacing:2px; text-shadow:0 3px 10px rgba(0,0,0,.8); }
-  .hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:linear-gradient(180deg,#080808 0%,#030303 100%); overflow:hidden; padding:130px 5% 24vh; }
-  .hero > *:not(.waves) { position:relative; z-index:2; }
+  .hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:#000; overflow:hidden; padding:130px 5% 24vh; }
+  .hero > * { position:relative; z-index:2; }
   .hero p.sub { color:var(--muted); margin-top:12px; letter-spacing:3px; text-shadow:0 2px 8px #000; }
   .btn { display:inline-block; margin-top:24px; padding:12px 32px; background:var(--red); color:#fff; font-weight:700; border:0; cursor:pointer; text-decoration:none; border-radius:4px; font-size:16px; box-shadow:0 8px 22px rgba(0,0,0,.8),0 0 18px rgba(139,0,0,.6); transition:.3s; }
   .btn:hover { transform:translateY(-3px); background:#a30000; }
@@ -36,13 +32,6 @@
   .pitchx-col { margin-top:26px; max-width:560px; min-height:220px; display:flex; flex-direction:column; justify-content:center; padding:28px 22px; background:linear-gradient(rgba(5,5,5,.64),rgba(5,5,5,.78)),url('pitchx-cover.jpg') center 42%/cover; border:1px solid #3a1515; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,.8); }
   .pitchx-col p { text-shadow:0 2px 6px #000; }
   .pitchx-col .btn { margin:8px 6px 0; padding:9px 20px; font-size:14px; }
-  .waves { position:fixed; left:0; bottom:0; width:100%; height:100vh; z-index:0; pointer-events:none; opacity:.9; }
-  .red-beam { fill:none; stroke:#b00000; stroke-width:.65; stroke-linecap:round; animation:move 30s cubic-bezier(.55,.5,.45,.5) infinite; }
-  .red-beam:nth-child(2){ stroke:#8b0000; stroke-width:.45; animation-delay:-8s; animation-duration:38s; }
-  .red-beam:nth-child(3){ stroke:#d00000; stroke-width:.35; animation-delay:-15s; animation-duration:44s; }
-  .red-beam:nth-child(4){ stroke:#a00000; stroke-width:.5; animation-delay:-20s; animation-duration:34s; }
-  .red-beam:nth-child(5){ stroke:#c00000; stroke-width:.4; animation-delay:-11s; animation-duration:48s; }
-  @keyframes move { 0%{transform:translate3d(-90px,0,0)} 100%{transform:translate3d(85px,0,0)} }
   .aim { text-align:center; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
   .card { background:var(--card); padding:28px; border-radius:10px; border:1px solid #2a1212; box-shadow:0 12px 30px rgba(0,0,0,.8); transition:.4s; }
@@ -59,8 +48,18 @@
   .price-table td:last-child { text-align:right; font-weight:800; white-space:nowrap; }
   .price-table .addon td { color:var(--muted); }
   .pricing-note { margin-top:18px; font-size:13px; color:var(--muted); }
+  .new-year-countdown { margin:28px auto 0; max-width:520px; padding:22px 18px; border:1px solid #8b0000; border-radius:10px; background:linear-gradient(145deg,#160606,#050505); box-shadow:0 0 22px rgba(139,0,0,.22),inset 0 0 18px rgba(139,0,0,.12); }
+  .new-year-countdown h3 { color:#ff5a5a; font-size:14px; letter-spacing:3px; margin-bottom:14px; }
+  .countdown-clock { display:flex; justify-content:center; align-items:center; gap:clamp(8px,3vw,22px); }
+  .countdown-unit { display:flex; flex-direction:column; min-width:72px; }
+  .countdown-value { color:#ff3232; font:700 clamp(2rem,8vw,3.4rem)/1.1 'Courier New',monospace; text-shadow:0 0 12px rgba(255,30,30,.55); font-variant-numeric:tabular-nums; }
+  .countdown-label { color:var(--muted); font-size:11px; letter-spacing:2px; margin-top:6px; }
+  .countdown-separator { color:#8b0000; font:700 clamp(1.8rem,7vw,3rem)/1 'Courier New',monospace; align-self:flex-start; }
+  .new-year-discount { margin-top:16px; color:#ff5a5a; font-weight:800; letter-spacing:1.5px; font-size:clamp(1rem,3vw,1.3rem); }
   .contact a { color:#ff5a5a; }
   .contact-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(240px,1fr); gap:32px; align-items:start; }
+  .contact-enquiry-wrap { margin-top:24px; text-align:center; }
+  .contact .contact-enquiry { color:#fff; }
   .contact-info { display:grid; gap:16px; }
   .contact-info-card { padding:22px; background:var(--card); border:1px solid #2a1212; border-radius:10px; }
   .contact-info-card h3 { color:#ff5a5a; margin-bottom:10px; letter-spacing:1px; }
@@ -90,7 +89,6 @@
 </style>
 </head>
 <body>
-<div class="banner"><div class="ticker"><span>🎆 HAPPY NEW YEAR 2027 🎆</span><span>🎆 HAPPY NEW YEAR 2027 🎆</span><span>🎆 HAPPY NEW YEAR 2027 🎆</span><span>🎆 HAPPY NEW YEAR 2027 🎆</span><span>🎆 HAPPY NEW YEAR 2027 🎆</span></div></div>
 <nav>
   <a class="logo" href="#" aria-label="Elite Cutz Studio"><img src="elitecutzstudio-signiture.png" alt="Elite Cutz Studio"></a>
   <div class="navright"><a class="link" href="#story">Story</a><a class="link" href="#team">Team</a><a class="link" href="#results">Results</a><a class="link" href="#pricing">Pricing</a><a class="link" href="#contact">Contact</a><button class="donate-btn" onclick="openModal('donateModal')">♥ Donate</button><a class="ig" href="https://www.instagram.com/elite_cutz_studio/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="linktree" href="https://linktr.ee/elite.cutz.studio" target="_blank" rel="noopener" aria-label="Linktree"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 15 7h-2v3l4-4 1.4 1.4-4 4H20v2h-5.6l4 4L17 19l-4-4v6h-2v-6l-4 4-1.4-1.6 4-4H4v-2h5.6l-4-4L7 6l4 4V7H9z"/></svg></a></div>
@@ -100,7 +98,6 @@
   <p class="sub">BRING YOUR HIGHLIGHTS TO A NEXT LEVEL</p>
   <a class="btn" href="https://elitecutz-studio.netlify.app/order-video">Order a video</a>
   <div class="pitchx-col"><p>We’ve teamed up with PitchX Football. Visit their shop for exclusive football gear.</p><a class="btn" href="https://pitchxfootball.com/" target="_blank">Visit PitchX Shop</a><button class="btn alt" onclick="openModal('pitchxModal')">About PitchX</button></div>
-  <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" preserveAspectRatio="none" aria-hidden="true"><g><path class="red-beam" d="M-20 138 C20 112,48 126,82 102 S132 72,170 58"/><path class="red-beam" d="M-20 145 C28 122,58 118,92 96 S142 82,170 68"/><path class="red-beam" d="M-15 132 C24 118,52 106,88 88 S128 62,165 48"/><path class="red-beam" d="M-15 124 C25 102,54 112,90 84 S138 60,168 45"/><path class="red-beam" d="M-20 150 C22 132,51 138,86 112 S132 98,170 82"/></g></svg>
 </section>
 <section class="aim"><h2>OUR AIM</h2><p>To help youth athletes reach another level</p></section>
 <section id="story"><h2>OUR STORY</h2><p>As a Hong Kong athlete, we know that Hong Kong is not a good place to chase for our dreams. Even submitting applications to oversea coaches, we often got ignored because they think that Hong Kong is not a 'Sports talent city'. But we believe in every Hong Kong based athlete.</p><br><p>After helping some of our clients, we figured out that no matter where are you based at, a good video highlight is the key to attract attention from professional coaches. Message us and start chasing your dreams. We believe in you :)</p><p style="color:#ff5a5a;margin-top:12px">Elliott - Founder &amp; Editor</p></section>
@@ -130,9 +127,20 @@
       </tbody>
     </table>
     <p class="pricing-note">We welcome athletes from every sport and all locations.</p>
+    <div class="new-year-countdown">
+      <h3>NEW YEAR COUNTDOWN</h3>
+      <div class="countdown-clock" role="timer" aria-label="Countdown to January 1, 2027 Hong Kong time">
+        <span class="countdown-unit"><span class="countdown-value" id="countdownHours">00</span><span class="countdown-label">HOURS</span></span>
+        <span class="countdown-separator" aria-hidden="true">:</span>
+        <span class="countdown-unit"><span class="countdown-value" id="countdownMinutes">00</span><span class="countdown-label">MINUTES</span></span>
+        <span class="countdown-separator" aria-hidden="true">:</span>
+        <span class="countdown-unit"><span class="countdown-value" id="countdownSeconds">00</span><span class="countdown-label">SECONDS</span></span>
+      </div>
+      <p class="new-year-discount">10% off New Year Discount</p>
+    </div>
   </div>
 </section>
-<section id="contact" class="contact"><h2>CONTACT US</h2><div class="contact-grid"><div><ul><li>For general enquiries, please email: <a href="mailto:elite.cutz.studio+enquiries@gmail.com">elite.cutz.studio+enquiries@gmail.com</a></li><li>For orders, please email: <a href="mailto:elite.cutz.studio+order@gmail.com">elite.cutz.studio+order@gmail.com</a></li><li>For donations, please email: <a href="mailto:elite.cutz.studio+donations@gmail.com">elite.cutz.studio+donations@gmail.com</a></li><li>For sponsorships, please email: <a href="mailto:elite.cutz.studio+sponsorships@gmail.com">elite.cutz.studio+sponsorships@gmail.com</a></li><li>For more information on purchasing PitchX football gear, please email: <a href="mailto:elite.cutz.studio+pitchx@gmail.com">elite.cutz.studio+pitchx@gmail.com</a></li><li>For others, please email: <a href="mailto:elite.cutz.studio@gmail.com">elite.cutz.studio@gmail.com</a></li></ul><p style="margin-top:16px;font-weight:700">DM US YOUR CLIPS — WE'LL DO THE WORK.</p></div><div class="contact-info"><aside class="contact-info-card"><h3>RESPONSE TIME</h3><p>1-8 hours</p><p>(Every message is read by a real person.)</p></aside><aside class="contact-info-card"><h3>OPENING HOURS</h3><p>Open 24/7</p><p>Feel free to send us a message at any time and our team will respond as soon as possible.</p></aside></div></div></section>
+<section id="contact" class="contact"><h2>CONTACT US</h2><div class="contact-grid"><div><ul><li>For general enquiries, please email: <a href="mailto:elite.cutz.studio+enquiries@gmail.com">elite.cutz.studio+enquiries@gmail.com</a></li><li>For orders, please email: <a href="mailto:elite.cutz.studio+order@gmail.com">elite.cutz.studio+order@gmail.com</a></li><li>For donations, please email: <a href="mailto:elite.cutz.studio+donations@gmail.com">elite.cutz.studio+donations@gmail.com</a></li><li>For sponsorships, please email: <a href="mailto:elite.cutz.studio+sponsorships@gmail.com">elite.cutz.studio+sponsorships@gmail.com</a></li><li>For more information on purchasing PitchX football gear, please email: <a href="mailto:elite.cutz.studio+pitchx@gmail.com">elite.cutz.studio+pitchx@gmail.com</a></li><li>For others, please email: <a href="mailto:elite.cutz.studio@gmail.com">elite.cutz.studio@gmail.com</a></li></ul><p style="margin-top:16px;font-weight:700">DM US YOUR CLIPS — WE'LL DO THE WORK.</p></div><div class="contact-info"><aside class="contact-info-card"><h3>RESPONSE TIME</h3><p>1-8 hours</p><p>(Every message is read by a real person.)</p></aside><aside class="contact-info-card"><h3>OPENING HOURS</h3><p>Open 24/7</p><p>Feel free to send us a message at any time and our team will respond as soon as possible.</p></aside></div></div><div class="contact-enquiry-wrap"><a class="btn contact-enquiry" href="https://elitecutz-studio.netlify.app/enquiries">Send Enquiry</a></div></section>
 <section class="donation-wall" style="text-align:center;padding-top:40px">
   <h2>DONATION WALL</h2>
   <p style="color:var(--muted);font-size:13px">Coming soon...</p>
@@ -146,6 +154,16 @@
   function openModal(id){ document.getElementById(id).classList.add('open'); }
   function closeModal(id){ document.getElementById(id).classList.remove('open'); }
   function openBox(src){ document.getElementById('lbimg').src = src; openModal('lightbox'); }
+  const newYearTarget = new Date('2026-12-31T16:00:00Z').getTime();
+  function updateNewYearCountdown(){
+    const remaining = Math.max(0, newYearTarget - Date.now());
+    const totalSeconds = Math.floor(remaining / 1000);
+    document.getElementById('countdownHours').textContent = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+    document.getElementById('countdownMinutes').textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+    document.getElementById('countdownSeconds').textContent = String(totalSeconds % 60).padStart(2, '0');
+  }
+  updateNewYearCountdown();
+  window.setInterval(updateNewYearCountdown, 1000);
   window.setTimeout(() => openModal('teamPromoModal'), 1500);
   document.addEventListener('keydown', e => { if(e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); });
 </script>
