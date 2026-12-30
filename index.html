@@ -32,6 +32,21 @@
   .pitchx-col { margin-top:26px; max-width:560px; min-height:220px; display:flex; flex-direction:column; justify-content:center; padding:28px 22px; background:linear-gradient(rgba(5,5,5,.64),rgba(5,5,5,.78)),url('pitchx-cover.jpg') center 42%/cover; border:1px solid #3a1515; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,.8); }
   .pitchx-col p { text-shadow:0 2px 6px #000; }
   .pitchx-col .btn { margin:8px 6px 0; padding:9px 20px; font-size:14px; }
+  .poster-wheel { padding:92px 5% 18px; background:#000; text-align:center; }
+  .poster-wheel-wrap { position:relative; max-width:520px; height:min(620px,70vh); margin:0 auto; overflow:hidden; border-radius:12px; border:1px solid #241010; box-shadow:0 18px 45px rgba(0,0,0,.9),0 0 18px rgba(139,0,0,.18); }
+  .poster-slide { position:absolute; inset:0; z-index:0; opacity:0; pointer-events:none; transform:scale(.96); transition:opacity .55s ease,transform .55s ease; }
+  .poster-slide.active { z-index:1; opacity:1; pointer-events:auto; transform:scale(1); }
+  .poster-slide img { width:100%; height:100%; object-fit:contain; display:block; background:#000; }
+  .poster-slide iframe { position:absolute; top:50%; left:0; width:100%; aspect-ratio:16/9; height:auto; transform:translateY(-50%); border:0; background:#000; }
+  .wheel-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:44px; height:44px; border:1px solid #3a1515; border-radius:50%; background:rgba(10,6,6,.82); color:#fff; font-size:24px; line-height:1; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.7); }
+  .wheel-arrow.prev { left:14px; }
+  .wheel-arrow.next { right:14px; }
+  .wheel-dots { position:absolute; left:50%; bottom:14px; z-index:3; display:flex; gap:8px; transform:translateX(-50%); }
+  .wheel-dot { width:9px; height:9px; padding:0; border:1px solid #fff; border-radius:50%; background:rgba(0,0,0,.5); cursor:pointer; }
+  .wheel-dot.active { background:#ff3232; border-color:#ff3232; }
+  .projects-channel-link { display:inline-block; margin-top:18px; color:#ff5a5a; font-weight:700; text-decoration:none; }
+  .projects-channel-link:hover { color:#fff; text-decoration:underline; }
+  @media (max-width:700px){ .poster-wheel { padding:80px 3% 12px; } .poster-wheel-wrap { height:min(560px,68vh); } .wheel-arrow { width:38px; height:38px; } }
   .donor-leaderboard { padding:54px 8%; text-align:center; }
   .donor-board { max-width:620px; margin:0 auto; padding:26px; background:var(--card); border:1px solid #3a1515; border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,.8); }
   .donor-board h2 { margin-bottom:18px; }
@@ -105,7 +120,19 @@
   <a class="btn" href="https://elitecutz-studio.netlify.app/order-video">Order a video</a>
   <div class="pitchx-col"><p>We’ve teamed up with PitchX Football. Visit their shop for exclusive football gear.</p><a class="btn" href="https://pitchxfootball.com/" target="_blank">Visit PitchX Shop</a><button class="btn alt" onclick="openModal('pitchxModal')">About PitchX</button></div>
 </section>
-<section class="donor-leaderboard" aria-labelledby="donorLeaderboardTitle"><div class="donor-board"><h2 id="donorLeaderboardTitle">TOP DONORS</h2><ol class="donor-ranks"><li><span class="donor-rank">1</span><span class="donor-name">-</span></li><li><span class="donor-rank">2</span><span class="donor-name">-</span></li><li><span class="donor-rank">3</span><span class="donor-name">-</span></li></ol></div></section>
+<section class="poster-wheel" aria-labelledby="projectsTitle">
+  <h2 id="projectsTitle">PROJECTS MADE BY US</h2>
+  <div class="poster-wheel-wrap">
+    <div class="poster-slide active"><img src="vs-konter-next-match.png" alt="Next match poster versus Konter"></div>
+    <div class="poster-slide"><img src="vs-konter-match-result.png" alt="Match result poster versus Konter"></div>
+    <div class="poster-slide"><iframe src="https://www.youtube-nocookie.com/embed/yKQiL2VoIJY?start=50&amp;end=60&amp;enablejsapi=1" title="Kwai Tsing vs North District highlight clip" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="poster-slide"><iframe src="https://www.youtube-nocookie.com/embed/9SN8G9wCIxk?start=4&amp;end=14&amp;enablejsapi=1" title="Kwai Tsing vs Kwun Tong highlight clip" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <button class="wheel-arrow prev" type="button" aria-label="Previous project">‹</button>
+    <button class="wheel-arrow next" type="button" aria-label="Next project">›</button>
+    <div class="wheel-dots" aria-label="Choose project"><button class="wheel-dot active" type="button" aria-label="Show next match poster"></button><button class="wheel-dot" type="button" aria-label="Show match result poster"></button><button class="wheel-dot" type="button" aria-label="Show highlight video clip 1"></button><button class="wheel-dot" type="button" aria-label="Show highlight video clip 2"></button></div>
+  </div>
+  <a class="projects-channel-link" href="https://www.youtube.com/@elitecutzstudio" target="_blank" rel="noopener noreferrer">Visit our YouTube Channel for more</a>
+</section>
 <section class="aim"><h2>OUR AIM</h2><p>To help youth athletes reach another level</p></section>
 <section id="story"><h2>OUR STORY</h2><p>As a Hong Kong athlete, we know that Hong Kong is not a good place to chase for our dreams. Even submitting applications to oversea coaches, we often got ignored because they think that Hong Kong is not a 'Sports talent city'. But we believe in every Hong Kong based athlete.</p><br><p>After helping some of our clients, we figured out that no matter where are you based at, a good video highlight is the key to attract attention from professional coaches. Message us and start chasing your dreams. We believe in you :)</p><p style="color:#ff5a5a;margin-top:12px">Elliott - Founder &amp; Editor</p></section>
 <section id="team"><h2>MEET THE TEAM</h2><div class="grid"><div class="card"><div class="role">Founder &amp; Editor</div><h3>Elliott Wong</h3><p>Elliott spent nearly 13 years playing football in Hong Kong, from grassroots teams to professional academies. At 16, he realized how difficult it was to go pro in Hong Kong, so he began sending his CV and highlight videos to clubs around the world. That helped him make progress toward pursuing his football dream in the UK. Looking back, he saw how a good highlight reel can catch the attention of professional coaches, no matter where an athlete is based.</p><br><p>Now Elliott gives back to the community by offering affordable video editing for young athletes across all sports, not just football, to help them reach the next level.</p></div><div class="card"><div class="role">Marketing Manager</div><h3>Jérémy Mercier</h3><p>Jérémy played for local grassroots football teams through U16. At U17, after years of dedication, a professional team's youth academy coach scouted him, and he earned a spot in the training squad. As marketing manager, Jérémy draws on his connections with players at different levels to build the studio's client network.</p></div></div></section>
@@ -148,9 +175,12 @@
   </div>
 </section>
 <section id="contact" class="contact"><h2>CONTACT US</h2><div class="contact-grid"><div><ul><li>For general enquiries, please email: <a href="mailto:elite.cutz.studio+enquiries@gmail.com">elite.cutz.studio+enquiries@gmail.com</a></li><li>For orders, please email: <a href="mailto:elite.cutz.studio+order@gmail.com">elite.cutz.studio+order@gmail.com</a></li><li>For donations, please email: <a href="mailto:elite.cutz.studio+donations@gmail.com">elite.cutz.studio+donations@gmail.com</a></li><li>For sponsorships, please email: <a href="mailto:elite.cutz.studio+sponsorships@gmail.com">elite.cutz.studio+sponsorships@gmail.com</a></li><li>For more information on purchasing PitchX football gear, please email: <a href="mailto:elite.cutz.studio+pitchx@gmail.com">elite.cutz.studio+pitchx@gmail.com</a></li><li>For others, please email: <a href="mailto:elite.cutz.studio@gmail.com">elite.cutz.studio@gmail.com</a></li></ul><p style="margin-top:16px;font-weight:700">DM US YOUR CLIPS — WE'LL DO THE WORK.</p></div><div class="contact-info"><aside class="contact-info-card"><h3>RESPONSE TIME</h3><p>1-8 hours</p><p>(Every message is read by a real person.)</p></aside><aside class="contact-info-card"><h3>OPENING HOURS</h3><p>Open 24/7</p><p>Feel free to send us a message at any time and our team will respond as soon as possible.</p></aside><aside class="contact-info-card"><h3>ESTIMATED TURNAROUND TIME</h3><p>7 days</p><p>For express turnovers, prices will increase 20% and turnaround will be shortened to 2-4 days.</p></aside></div></div></section>
-<section class="donation-wall" style="text-align:center;padding-top:40px">
-  <h2>DONATION WALL</h2>
-  <p style="color:var(--muted);font-size:13px">Coming soon...</p>
+<section class="donation-wall donor-leaderboard" aria-labelledby="donationWallTitle">
+  <h2 id="donationWallTitle">DONATION WALL</h2>
+  <div class="donor-board" aria-labelledby="donorLeaderboardTitle">
+    <h2 id="donorLeaderboardTitle">TOP DONORS</h2>
+    <ol class="donor-ranks"><li><span class="donor-rank">1</span><span class="donor-name">-</span></li><li><span class="donor-rank">2</span><span class="donor-name">-</span></li><li><span class="donor-rank">3</span><span class="donor-name">-</span></li></ol>
+  </div>
 </section>
 <footer>© Elite Cutz Studio</footer>
 <div class="modal" id="teamPromoModal" role="dialog" aria-modal="true" aria-labelledby="teamPromoTitle" onclick="if(event.target===this)closeModal('teamPromoModal')"><div class="modal-box team-promo-box"><button class="close" aria-label="Close" onclick="closeModal('teamPromoModal')">✕</button><h2 id="teamPromoTitle">Team Video Editing Offer</h2><p>For teams looking for affordable video editing service, send us <strong>“Team registration”</strong> at <a href="mailto:elite.cutz.studio@gmail.com?subject=Team%20registration">elite.cutz.studio@gmail.com</a> for at least 30% off! Our team will be in touch as soon as possible.</p><p class="team-promo-note">Price depends on how many clips per season.</p></div></div>
@@ -161,6 +191,23 @@
   function openModal(id){ document.getElementById(id).classList.add('open'); }
   function closeModal(id){ document.getElementById(id).classList.remove('open'); }
   function openBox(src){ document.getElementById('lbimg').src = src; openModal('lightbox'); }
+  const posterSlides = Array.from(document.querySelectorAll('.poster-slide'));
+  const posterDots = Array.from(document.querySelectorAll('.wheel-dot'));
+  let posterIndex = 0;
+  function showPoster(index){
+    posterIndex = (index + posterSlides.length) % posterSlides.length;
+    posterSlides.forEach((slide, i) => slide.classList.toggle('active', i === posterIndex));
+    posterDots.forEach((dot, i) => dot.classList.toggle('active', i === posterIndex));
+    posterSlides.forEach((slide, i) => {
+      if(i !== posterIndex) slide.querySelector('iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), 'https://www.youtube-nocookie.com');
+    });
+  }
+  document.querySelector('.wheel-arrow.prev')?.addEventListener('click', () => showPoster(posterIndex - 1));
+  document.querySelector('.wheel-arrow.next')?.addEventListener('click', () => showPoster(posterIndex + 1));
+  posterDots.forEach((dot, i) => dot.addEventListener('click', () => showPoster(i)));
+  if(posterSlides.length > 1){
+    window.setInterval(() => showPoster(posterIndex + 1), 3000);
+  }
   const newYearTarget = new Date('2026-12-31T16:00:00Z').getTime();
   function updateNewYearCountdown(){
     const remaining = Math.max(0, newYearTarget - Date.now());
