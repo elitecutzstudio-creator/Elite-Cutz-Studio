@@ -73,12 +73,11 @@
   .pricing-note { margin-top:18px; font-size:13px; color:var(--muted); }
   .new-year-countdown { margin:28px auto 0; max-width:520px; padding:22px 18px; border:1px solid #8b0000; border-radius:10px; background:linear-gradient(145deg,#160606,#050505); box-shadow:0 0 22px rgba(139,0,0,.22),inset 0 0 18px rgba(139,0,0,.12); }
   .new-year-countdown h3 { color:#ff5a5a; font-size:14px; letter-spacing:3px; margin-bottom:14px; }
-  .countdown-clock { display:flex; justify-content:center; align-items:center; gap:clamp(8px,3vw,22px); }
-  .countdown-unit { display:flex; flex-direction:column; min-width:72px; }
-  .countdown-value { color:#ff3232; font:700 clamp(2rem,8vw,3.4rem)/1.1 'Courier New',monospace; text-shadow:0 0 12px rgba(255,30,30,.55); font-variant-numeric:tabular-nums; }
-  .countdown-label { color:var(--muted); font-size:11px; letter-spacing:2px; margin-top:6px; }
-  .countdown-separator { color:#8b0000; font:700 clamp(1.8rem,7vw,3rem)/1 'Courier New',monospace; align-self:flex-start; }
-  .new-year-discount { margin-top:16px; color:#ff5a5a; font-weight:800; letter-spacing:1.5px; font-size:clamp(1rem,3vw,1.3rem); }
+  .countdown-clock { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+  .countdown-unit { display:flex; flex-direction:column; min-width:0; }
+  .countdown-value { color:#ff3232; font:700 clamp(1.2rem,6vw,3.4rem)/1.1 'Courier New',monospace; text-shadow:0 0 12px rgba(255,30,30,.55); font-variant-numeric:tabular-nums; }
+  .countdown-label { color:var(--muted); font-size:clamp(8px,2vw,11px); letter-spacing:1px; margin-top:6px; }
+  .new-year-discount { margin-top:10px; color:#ff5a5a; font-weight:800; letter-spacing:1.5px; font-size:clamp(1rem,3vw,1.3rem); }
   .contact a { color:#ff5a5a; }
   .contact-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(240px,1fr); gap:32px; align-items:start; }
   .contact-info { display:grid; gap:16px; }
@@ -123,13 +122,14 @@
 <section class="poster-wheel" aria-labelledby="projectsTitle">
   <h2 id="projectsTitle">PROJECTS MADE BY US</h2>
   <div class="poster-wheel-wrap">
-    <div class="poster-slide active"><img src="vs-konter-next-match.png" alt="Next match poster versus Konter"></div>
+    <div class="poster-slide active"><img src="vs-leeman-next-match.png" alt="Next match poster: Wofoo Kowloon City versus Leeman, January 8, 2027"></div>
+    <div class="poster-slide"><img src="vs-konter-next-match.png" alt="Next match poster versus Konter"></div>
     <div class="poster-slide"><img src="vs-konter-match-result.png" alt="Match result poster versus Konter"></div>
     <div class="poster-slide"><iframe src="https://www.youtube-nocookie.com/embed/yKQiL2VoIJY?start=50&amp;end=60&amp;enablejsapi=1" title="Kwai Tsing vs North District highlight clip" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <div class="poster-slide"><iframe src="https://www.youtube-nocookie.com/embed/9SN8G9wCIxk?start=4&amp;end=14&amp;enablejsapi=1" title="Kwai Tsing vs Kwun Tong highlight clip" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <button class="wheel-arrow prev" type="button" aria-label="Previous project">‹</button>
     <button class="wheel-arrow next" type="button" aria-label="Next project">›</button>
-    <div class="wheel-dots" aria-label="Choose project"><button class="wheel-dot active" type="button" aria-label="Show next match poster"></button><button class="wheel-dot" type="button" aria-label="Show match result poster"></button><button class="wheel-dot" type="button" aria-label="Show highlight video clip 1"></button><button class="wheel-dot" type="button" aria-label="Show highlight video clip 2"></button></div>
+    <div class="wheel-dots" aria-label="Choose project"><button class="wheel-dot active" type="button" aria-label="Show Leeman next match poster"></button><button class="wheel-dot" type="button" aria-label="Show Konter next match poster"></button><button class="wheel-dot" type="button" aria-label="Show match result poster"></button><button class="wheel-dot" type="button" aria-label="Show highlight video clip 1"></button><button class="wheel-dot" type="button" aria-label="Show highlight video clip 2"></button></div>
   </div>
   <a class="projects-channel-link" href="https://www.youtube.com/@elitecutzstudio" target="_blank" rel="noopener noreferrer">Visit our YouTube Channel for more</a>
 </section>
@@ -162,15 +162,15 @@
     </table>
     <p class="pricing-note">We welcome athletes from every sport and all locations.</p>
     <div class="new-year-countdown">
-      <h3>NEW YEAR COUNTDOWN</h3>
-      <div class="countdown-clock" role="timer" aria-label="Countdown to January 1, 2027 Hong Kong time">
+      <h3>CHINESE NEW YEAR COUNTDOWN</h3>
+      <div class="countdown-clock" role="timer" aria-label="Countdown to Chinese New Year on February 6, 2027, Hong Kong time">
+        <span class="countdown-unit"><span class="countdown-value" id="countdownMonths">00</span><span class="countdown-label">MONTHS</span></span>
+        <span class="countdown-unit"><span class="countdown-value" id="countdownDays">00</span><span class="countdown-label">DAYS</span></span>
         <span class="countdown-unit"><span class="countdown-value" id="countdownHours">00</span><span class="countdown-label">HOURS</span></span>
-        <span class="countdown-separator" aria-hidden="true">:</span>
         <span class="countdown-unit"><span class="countdown-value" id="countdownMinutes">00</span><span class="countdown-label">MINUTES</span></span>
-        <span class="countdown-separator" aria-hidden="true">:</span>
         <span class="countdown-unit"><span class="countdown-value" id="countdownSeconds">00</span><span class="countdown-label">SECONDS</span></span>
       </div>
-      <p class="new-year-discount">10% off New Year Discount</p>
+      <p class="new-year-discount">10% off Chinese New Year Discount</p>
     </div>
   </div>
 </section>
@@ -208,11 +208,38 @@
   if(posterSlides.length > 1){
     window.setInterval(() => showPoster(posterIndex + 1), 3000);
   }
-  const newYearTarget = new Date('2026-12-31T16:00:00Z').getTime();
+  const hongKongOffset = 8 * 60 * 60 * 1000;
+  const newYearTarget = Date.UTC(2027, 1, 6) - hongKongOffset;
   function updateNewYearCountdown(){
-    const remaining = Math.max(0, newYearTarget - Date.now());
-    const totalSeconds = Math.floor(remaining / 1000);
-    document.getElementById('countdownHours').textContent = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+    const now = Date.now();
+    if(now >= newYearTarget){
+      ['countdownMonths', 'countdownDays', 'countdownHours', 'countdownMinutes', 'countdownSeconds'].forEach(id => {
+        document.getElementById(id).textContent = '00';
+      });
+      return;
+    }
+    const nowHongKong = new Date(now + hongKongOffset);
+    const targetHongKong = new Date(newYearTarget + hongKongOffset);
+    let months = Math.max(0, (targetHongKong.getUTCFullYear() - nowHongKong.getUTCFullYear()) * 12 + targetHongKong.getUTCMonth() - nowHongKong.getUTCMonth());
+    const monthAnchor = new Date(nowHongKong);
+    const dayOfMonth = monthAnchor.getUTCDate();
+    monthAnchor.setUTCDate(1);
+    monthAnchor.setUTCMonth(monthAnchor.getUTCMonth() + months);
+    const lastDayOfMonth = new Date(Date.UTC(monthAnchor.getUTCFullYear(), monthAnchor.getUTCMonth() + 1, 0)).getUTCDate();
+    monthAnchor.setUTCDate(Math.min(dayOfMonth, lastDayOfMonth));
+    if(monthAnchor > targetHongKong){
+      months--;
+      monthAnchor.setTime(nowHongKong.getTime());
+      monthAnchor.setUTCDate(1);
+      monthAnchor.setUTCMonth(monthAnchor.getUTCMonth() + months);
+      const adjustedLastDay = new Date(Date.UTC(monthAnchor.getUTCFullYear(), monthAnchor.getUTCMonth() + 1, 0)).getUTCDate();
+      monthAnchor.setUTCDate(Math.min(dayOfMonth, adjustedLastDay));
+    }
+    const monthRemainder = Math.max(0, targetHongKong.getTime() - monthAnchor.getTime());
+    const totalSeconds = Math.floor(monthRemainder / 1000);
+    document.getElementById('countdownMonths').textContent = String(months).padStart(2, '0');
+    document.getElementById('countdownDays').textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, '0');
+    document.getElementById('countdownHours').textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, '0');
     document.getElementById('countdownMinutes').textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
     document.getElementById('countdownSeconds').textContent = String(totalSeconds % 60).padStart(2, '0');
   }
